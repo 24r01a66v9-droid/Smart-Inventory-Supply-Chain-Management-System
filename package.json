@@ -1,0 +1,28 @@
+{
+  "name": "smart-inventory-supply-chain",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n web,api \"npm run dev:web\" \"npm run dev:api\"",
+    "dev:web": "npm run dev --workspace apps/web",
+    "dev:api": "npm run dev --workspace apps/api",
+    "db:generate": "npm run prisma:generate --workspace apps/api",
+    "db:studio": "npm run prisma:studio --workspace apps/api",
+    "db:push": "npm run prisma:push --workspace apps/api",
+    "build:web": "npm run build --workspace apps/web",
+    "build:api": "npm run build --workspace apps/api",
+    "build": "npm run build:web && npm run build:api",
+    "lint:web": "npm run lint --workspace apps/web",
+    "lint:api": "npm run lint --workspace apps/api",
+    "lint": "npm run lint:web && npm run lint:api",
+    "typecheck:api": "npm run typecheck --workspace apps/api",
+    "typecheck": "npm run typecheck:api"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  }
+}
